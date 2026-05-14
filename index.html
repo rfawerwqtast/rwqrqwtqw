@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Studio Website</title>
+  <meta name="description" content="设计公司官网原型，包含首页、案例、业务、关于、观点和联系。" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      background: #f5f3ee;
+      color: #111111;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 243, 238, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid #dfddd6;
+    }
+
+    .nav-wrap {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .nav {
+      display: flex;
+      gap: 32px;
+      font-size: 14px;
+      color: #555555;
+    }
+
+    .nav a:hover {
+      color: #111111;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #111111;
+      border-radius: 999px;
+      padding: 12px 22px;
+      background: #111111;
+      color: #ffffff;
+      cursor: pointer;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #333333;
+      border-color: #333333;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #111111;
+      border-color: #cfcac1;
+    }
+
+    .btn-outline:hover {
+      background: #ffffff;
+      border-color: #111111;
+      color: #111111;
+    }
+
+    .hero {
+      padding: 96px 0 88px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      border: 1px solid #d3d0c7;
+      border-radius: 999px;
+      padding: 8px 16px;
+      margin-bottom: 26px;
+      color: #6a6a6a;
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(56px, 8vw, 104px);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+      font-weight: 750;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin-top: 28px;
+      color: #626262;
+      font-size: 20px;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .image-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      background: #ddd8cf;
+      min-height: 280px;
+    }
+
+    .image-card img {
+      transition: transform 0.7s ease;
+    }
+
+    .image-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .image-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.54), rgba(0,0,0,0.08), transparent);
+      pointer-events: none;
+    }
+
+    .image-label {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 2;
+      background: rgba(255,255,255,0.82);
+      color: #111111;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-image {
+      height: 560px;
+    }
+
+    .stats {
+      border-top: 1px solid #dfddd6;
+      border-bottom: 1px solid #dfddd6;
+      background: rgba(255,255,255,0.45);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding: 38px 0;
+    }
+
+    .stat-item {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-dark {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .section-white {
+      background: #ffffff;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin-bottom: 48px;
+    }
+
+    .section-title .eyebrow {
+      margin-bottom: 16px;
+      color: #777777;
+      font-size: 12px;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+    }
+
+    .section-dark .section-title .eyebrow {
+      color: #9c9c9c;
+    }
+
+    .section-title h2 {
+      font-size: clamp(40px, 5vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.055em;
+      font-weight: 750;
+    }
+
+    .section-title p {
+      margin-top: 22px;
+      color: #666666;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .section-dark .section-title p {
+      color: #c9c9c9;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .filter-btn {
+      border: 1px solid #d3d0c7;
+      background: transparent;
+      border-radius: 999px;
+      padding: 9px 18px;
+      cursor: pointer;
+      color: #333333;
+      transition: 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px 28px;
+    }
+
+    .project-card {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+    }
+
+    .project-image {
+      height: 430px;
+      margin-bottom: 20px;
+    }
+
+    .project-card:nth-child(2) .project-image {
+      height: 520px;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      border-bottom: 1px solid #d3d0c7;
+      padding-bottom: 22px;
+    }
+
+    .project-meta h3 {
+      font-size: 25px;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    .project-meta p {
+      margin-top: 8px;
+      color: #666666;
+    }
+
+    .project-desc {
+      color: #777777 !important;
+      font-size: 15px;
+    }
+
+    .arrow {
+      font-size: 24px;
+      transition: 0.25s ease;
+    }
+
+    .project-card:hover .arrow {
+      transform: translateX(6px);
+    }
+
+    .case-detail {
+      display: none;
+      background: #ffffff;
+      padding: 96px 0;
+    }
+
+    .case-detail.active {
+      display: block;
+    }
+
+    .back-btn {
+      margin-bottom: 38px;
+      border: 1px solid #d3d0c7;
+      background: transparent;
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .back-btn:hover {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+
+    .case-head {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 56px;
+      align-items: end;
+      margin-bottom: 56px;
+    }
+
+    .case-head h2 {
+      font-size: clamp(48px, 7vw, 86px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+    }
+
+    .case-head p {
+      margin-top: 22px;
+      color: #626262;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    .case-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      background: #f5f3ee;
+      border-radius: 32px;
+      padding: 30px;
+    }
+
+    .case-info small {
+      display: block;
+      color: #777777;
+      margin-bottom: 8px;
+    }
+
+    .case-info strong {
+      font-size: 18px;
+    }
+
+    .case-cover {
+      height: 620px;
+      margin-bottom: 64px;
+    }
+
+    .case-text-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 60px;
+    }
+
+    .case-text-card {
+      border-radius: 32px;
+      background: #f5f3ee;
+      padding: 32px;
+    }
+
+    .case-text-card small {
+      color: #777777;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .case-text-card h3 {
+      margin-top: 18px;
+      font-size: 24px;
+    }
+
+    .case-text-card p {
+      margin-top: 18px;
+      color: #666666;
+      line-height: 1.85;
+    }
+
+    .gallery-title {
+      margin-bottom: 24px;
+      color: #777777;
+      font-size: 12px;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+    }
+
+    .gallery-main,
+    .gallery-side {
+      height: 460px;
+    }
+
+    .case-cta {
+      margin-top: 56px;
+      border-radius: 32px;
+      background: #111111;
+      color: #ffffff;
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .case-cta small {
+      color: #a7a7a7;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .case-cta h3 {
+      margin-top: 10px;
+      font-size: 34px;
+      line-height: 1.15;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 32px;
+      overflow: hidden;
+    }
+
+    .service-card {
+      background: #111111;
+      padding: 32px;
+      min-height: 245px;
+      transition: 0.25s ease;
+    }
+
+    .service-card:hover {
+      background: #1d1d1d;
+    }
+
+    .service-card small {
+      color: #777777;
+    }
+
+    .service-card h3 {
+      margin-top: 48px;
+      font-size: 25px;
+    }
+
+    .service-card p {
+      margin-top: 16px;
+      color: #bdbdbd;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-top: 42px;
+    }
+
+    .process span {
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      padding: 12px;
+      color: #c9c9c9;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .about-image {
+      height: 620px;
+    }
+
+    .about-text {
+      color: #626262;
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    .about-cards div {
+      border: 1px solid #d3d0c7;
+      border-radius: 28px;
+      padding: 24px;
+      font-size: 18px;
+      font-weight: 600;
+      transition: 0.25s ease;
+    }
+
+    .about-cards div:hover {
+      background: #ffffff;
+    }
+
+    .insights-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+
+    .featured-article {
+      display: block;
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 24px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.04);
+      transition: 0.25s ease;
+    }
+
+    .featured-article:hover {
+      transform: translateY(-4px);
+    }
+
+    .article-image {
+      height: 360px;
+    }
+
+    .featured-article small {
+      display: block;
+      margin-top: 28px;
+      color: #777777;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .featured-article h3 {
+      margin-top: 12px;
+      font-size: 40px;
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+    }
+
+    .featured-article p {
+      margin-top: 14px;
+      color: #666666;
+    }
+
+    .article-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .article-item {
+      display: block;
+      border: 1px solid #d3d0c7;
+      border-radius: 28px;
+      padding: 24px;
+      transition: 0.25s ease;
+    }
+
+    .article-item:hover {
+      background: #ffffff;
+    }
+
+    .article-item small {
+      color: #777777;
+    }
+
+    .article-item h4 {
+      margin-top: 8px;
+      font-size: 20px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 56px;
+    }
+
+    .contact-image {
+      height: 260px;
+      margin-bottom: 28px;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 14px;
+      color: #555555;
+    }
+
+    .form {
+      background: #f5f3ee;
+      border-radius: 32px;
+      padding: 34px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    label {
+      display: block;
+      color: #666666;
+      font-size: 14px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      margin-top: 8px;
+      border: 1px solid #d3d0c7;
+      border-radius: 18px;
+      background: #ffffff;
+      padding: 13px 14px;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #111111;
+    }
+
+    .textarea-label {
+      margin-top: 18px;
+    }
+
+    .form .btn {
+      margin-top: 24px;
+    }
+
+    .footer {
+      background: #111111;
+      color: #ffffff;
+      padding: 46px 0;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 32px;
+      align-items: end;
+    }
+
+    .footer h2 {
+      font-size: 24px;
+      letter-spacing: -0.03em;
+    }
+
+    .footer p {
+      margin-top: 12px;
+      color: #bdbdbd;
+      max-width: 440px;
+    }
+
+    .footer small {
+      color: #9c9c9c;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        display: none;
+      }
+
+      .hero,
+      .case-head,
+      .about-grid,
+      .insights-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid,
+      .projects-grid,
+      .services-grid,
+      .case-text-grid,
+      .process,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 64px;
+      }
+
+      .hero-image,
+      .about-image,
+      .case-cover {
+        height: 420px;
+      }
+
+      .project-card:nth-child(2) .project-image,
+      .project-image,
+      .gallery-main,
+      .gallery-side {
+        height: 360px;
+      }
+
+      .case-cta,
+      .footer-wrap {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .case-info,
+      .about-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .nav-wrap {
+        height: auto;
+        gap: 16px;
+        padding: 14px 0;
+      }
+
+      .logo {
+        font-size: 15px;
+      }
+
+      .btn {
+        padding: 10px 16px;
+        font-size: 14px;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .hero h1 {
+        font-size: 52px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a href="#home" class="logo">DESIGN STUDIO</a>
+
+      <nav class="nav">
+        <a href="#home">首页</a>
+        <a href="#projects">案例</a>
+        <a href="#services">业务</a>
+        <a href="#about">关于</a>
+        <a href="#insights">观点</a>
+        <a href="#contact">联系</a>
+      </nav>
+
+      <a href="#contact" class="btn">开始咨询</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="container hero">
+      <div>
+        <div class="tag">Strategy · Identity · Space · Digital</div>
+        <h1>以设计创造品牌价值</h1>
+        <p>我们是一家跨领域设计公司，为品牌提供从策略、视觉识别、空间体验到数字界面的一体化设计解决方案。</p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn">查看案例 <span>→</span></a>
+          <a href="#contact" class="btn btn-outline">联系我们</a>
+        </div>
+      </div>
+
+      <div class="image-card hero-image">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=80" alt="Brand Experience" />
+        <span class="image-label">Brand Experience</span>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat-item">120+ 项目经验</div>
+        <div class="stat-item">30+ 合作品牌</div>
+        <div class="stat-item">8 年设计实践</div>
+        <div class="stat-item">6 个设计领域</div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-title">
+          <div class="eyebrow">Projects</div>
+          <h2>精选案例</h2>
+          <p>点击任意案例，可以展开真实案例详情，包括项目背景、设计方案、成果和图片排版。</p>
+        </div>
+
+        <div class="filter-row">
+          <button class="filter-btn">全部</button>
+          <button class="filter-btn">品牌设计</button>
+          <button class="filter-btn">空间设计</button>
+          <button class="filter-btn">网站设计</button>
+          <button class="filter-btn">包装设计</button>
+          <button class="filter-btn">视觉系统</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <section id="caseDetail" class="case-detail">
+      <div class="container">
+        <button class="back-btn" onclick="closeCase()">← 返回案例列表</button>
+
+        <div class="case-head">
+          <div>
+            <div class="section-title" style="margin-bottom: 0;">
+              <div class="eyebrow" id="caseEyebrow">Case Study</div>
+              <h2 id="caseTitle">案例标题</h2>
+              <p id="caseDesc">案例简介</p>
+            </div>
+          </div>
+
+          <div class="case-info">
+            <div>
+              <small>客户</small>
+              <strong id="caseClient">客户名称</strong>
+            </div>
+            <div>
+              <small>年份</small>
+              <strong id="caseYear">2026</strong>
+            </div>
+            <div>
+              <small>类型</small>
+              <strong id="caseType">品牌设计</strong>
+            </div>
+            <div>
+              <small>服务范围</small>
+              <strong id="caseScope">品牌策略 / 视觉识别</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-card case-cover">
+          <img id="caseCover" src="" alt="Project Cover" />
+          <span class="image-label">Project Cover</span>
+        </div>
+
+        <div class="case-text-grid">
+          <div class="case-text-card">
+            <small>Challenge</small>
+            <h3>项目挑战</h3>
+            <p id="caseChallenge"></p>
+          </div>
+
+          <div class="case-text-card">
+            <small>Solution</small>
+            <h3>设计方案</h3>
+            <p id="caseSolution"></p>
+          </div>
+
+          <div class="case-text-card">
+            <small>Result</small>
+            <h3>项目成果</h3>
+            <p id="caseResult"></p>
+          </div>
+        </div>
+
+        <div>
+          <div class="gallery-title">Gallery</div>
+          <div class="gallery-grid" id="caseGallery"></div>
+        </div>
+
+        <div class="case-cta">
+          <div>
+            <small>Next Step</small>
+            <h3>想做类似的项目吗？</h3>
+          </div>
+          <a href="#contact" class="btn" onclick="closeCase()">联系我们</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section section-dark">
+      <div class="container">
+        <div class="section-title">
+          <div class="eyebrow">Services</div>
+          <h2>业务服务</h2>
+          <p>从品牌策略到视觉表达、空间体验与数字界面的完整设计服务。</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <small>01</small>
+            <h3>品牌策略</h3>
+            <p>明确品牌定位、价值主张、目标受众与传播方向。</p>
+          </div>
+          <div class="service-card">
+            <small>02</small>
+            <h3>视觉识别</h3>
+            <p>设计 Logo、字体、色彩、图形系统和完整品牌视觉规范。</p>
+          </div>
+          <div class="service-card">
+            <small>03</small>
+            <h3>包装设计</h3>
+            <p>为产品打造具有识别度与商业价值的包装系统。</p>
+          </div>
+          <div class="service-card">
+            <small>04</small>
+            <h3>空间设计</h3>
+            <p>设计商业空间、展厅、办公室与品牌体验空间。</p>
+          </div>
+          <div class="service-card">
+            <small>05</small>
+            <h3>网站与数字体验</h3>
+            <p>设计企业官网、产品页面、移动端界面和数字化品牌体验。</p>
+          </div>
+          <div class="service-card">
+            <small>06</small>
+            <h3>品牌传播</h3>
+            <p>设计海报、画册、社交媒体视觉、活动视觉与营销物料。</p>
+          </div>
+        </div>
+
+        <div class="process">
+          <span>沟通 Brief</span>
+          <span>策略 Strategy</span>
+          <span>创意 Concept</span>
+          <span>设计 Design</span>
+          <span>交付 Delivery</span>
+          <span>优化 Optimize</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="image-card about-image">
+          <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80" alt="Studio Culture" />
+          <span class="image-label">Studio Culture</span>
+        </div>
+
+        <div>
+          <div class="section-title">
+            <div class="eyebrow">About</div>
+            <h2>Design with Purpose</h2>
+            <p>我们相信，真正有效的设计来自对品牌、用户与商业的深入理解。</p>
+          </div>
+
+          <p class="about-text">我们帮助品牌建立清晰的视觉语言与体验系统，从品牌策略、视觉识别、空间体验到数字界面，为企业创造长期价值。我们不是只做漂亮的画面，而是用设计解决品牌增长、用户沟通和商业表达的问题。</p>
+
+          <div class="about-cards">
+            <div>研究 Research</div>
+            <div>策略 Strategy</div>
+            <div>创意 Concept</div>
+            <div>落地 Implementation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="insights" class="section">
+      <div class="container">
+        <div class="section-title">
+          <div class="eyebrow">Insights</div>
+          <h2>观点与观察</h2>
+          <p>分享我们对品牌、设计、空间、数字体验与商业趋势的观察。</p>
+        </div>
+
+        <div class="insights-grid">
+          <a href="#contact" class="featured-article">
+            <div class="image-card article-image">
+              <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=80" alt="Featured Article" />
+              <span class="image-label">Featured Article</span>
+            </div>
+            <small>品牌策略 · 2026</small>
+            <h3>设计如何帮助品牌建立长期价值</h3>
+            <p>从商业目标出发，让视觉系统、内容表达与用户体验共同形成品牌资产。</p>
+          </a>
+
+          <div class="article-list">
+            <a href="#contact" class="article-item">
+              <small>设计观察 · 2026</small>
+              <h4>为什么品牌需要统一的视觉系统</h4>
+            </a>
+            <a href="#contact" class="article-item">
+              <small>空间体验 · 2026</small>
+              <h4>空间设计如何影响用户体验</h4>
+            </a>
+            <a href="#contact" class="article-item">
+              <small>视觉趋势 · 2026</small>
+              <h4>极简设计并不等于简单</h4>
+            </a>
+            <a href="#contact" class="article-item">
+              <small>商业设计 · 2026</small>
+              <h4>从商业目标出发做设计</h4>
+            </a>
+            <a href="#contact" class="article-item">
+              <small>网站设计 · 2026</small>
+              <h4>优秀官网设计的关键原则</h4>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-white">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-title">
+            <div class="eyebrow">Contact</div>
+            <h2>Let’s Create Together</h2>
+            <p>告诉我们你的项目需求，我们会尽快与你沟通。</p>
+          </div>
+
+          <div class="image-card contact-image">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Studio Office" />
+            <span class="image-label">Studio Office</span>
+          </div>
+
+          <div class="contact-info">
+            <p>✉ hello@designstudio.com</p>
+            <p>☎ +86 000 0000 0000</p>
+            <p>⌖ Shanghai / Shenzhen / Beijing</p>
+            <p>Instagram / Behance / LinkedIn</p>
+          </div>
+        </div>
+
+        <form class="form">
+          <div class="form-grid">
+            <label>姓名<input type="text" /></label>
+            <label>公司名称<input type="text" /></label>
+            <label>邮箱<input type="email" /></label>
+            <label>电话<input type="text" /></label>
+            <label>项目类型<input type="text" /></label>
+            <label>预算范围<input type="text" /></label>
+          </div>
+
+          <label class="textarea-label">项目描述<textarea rows="5"></textarea></label>
+          <button type="button" class="btn">发送需求 →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <div>
+        <h2>DESIGN STUDIO</h2>
+        <p>以策略、审美与体验为核心，为品牌创造长期价值。</p>
+      </div>
+
+      <small>© 2026 DESIGN STUDIO. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    const projects = [
+      {
+        id: "lumi",
+        title: "LUMI Brand Identity",
+        client: "LUMI 生活方式品牌",
+        type: "品牌设计",
+        year: "2026",
+        scope: ["品牌策略", "Logo 设计", "视觉识别", "包装系统", "品牌手册"],
+        desc: "为新消费生活方式品牌建立统一、克制且具有高级感的品牌识别系统。",
+        challenge: "品牌原有视觉缺少统一识别，产品线之间关联较弱，消费者难以快速理解品牌气质与核心价值。",
+        solution: "我们从品牌定位出发，重新梳理视觉语言，以干净的字体系统、低饱和色彩和模块化图形建立统一识别，并延展到包装、社交媒体和线下物料。",
+        result: "新视觉系统提升了品牌识别度，也让包装、电商页面和传播物料之间形成更一致的品牌体验。",
+        image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=80",
+        cover: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1600&q=80",
+        gallery: [
+          "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1542744095-291d1f67b221?auto=format&fit=crop&w=1200&q=80"
+        ]
+      },
+      {
+        id: "urban",
+        title: "URBAN Gallery Space",
+        client: "URBAN 艺术空间",
+        type: "空间设计",
+        year: "2025",
+        scope: ["空间概念", "导视系统", "展陈设计", "材料搭配", "品牌体验"],
+        desc: "为画廊与复合型商业空间设计沉浸式品牌体验。",
+        challenge: "空间需要同时承载展览、品牌活动和商业接待，但原始场地动线复杂，品牌记忆点不够明确。",
+        solution: "我们以“城市中的安静展场”为概念，重构入口、主展区和交流区的关系，并使用统一的导视、灯光和材料语言强化空间识别。",
+        result: "空间完成后形成了更强的参观秩序和品牌氛围，也更适合拍摄传播与线下活动运营。",
+        image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80",
+        cover: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=80",
+        gallery: [
+          "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+        ]
+      },
+      {
+        id: "mono",
+        title: "MONO Packaging System",
+        client: "MONO 产品系列",
+        type: "包装设计",
+        year: "2025",
+        scope: ["包装策略", "包装结构", "视觉系统", "产品系列化", "印刷落地"],
+        desc: "为生活方式产品打造具有识别度和系列感的包装系统。",
+        challenge: "产品类别较多，原包装风格分散，货架展示时缺乏统一品牌识别和清晰的信息层级。",
+        solution: "我们建立了一套可扩展的包装版式系统，通过统一的信息结构、色彩规则和材质策略，让不同产品既有差异又保持整体一致。",
+        result: "包装系统提升了产品陈列效果，也降低了后续新品包装设计的沟通和制作成本。",
+        image: "https://images.unsplash.com/photo-1542744095-291d1f67b221?auto=format&fit=crop&w=1200&q=80",
+        cover: "https://images.unsplash.com/photo-1542744095-291d1f67b221?auto=format&fit=crop&w=1600&q=80",
+        gallery: [
+          "https://images.unsplash.com/photo-1542744095-291d1f67b221?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80"
+        ]
+      },
+      {
+        id: "echo",
+        title: "ECHO Digital Experience",
+        client: "ECHO 科技企业",
+        type: "网站设计",
+        year: "2026",
+        scope: ["官网设计", "信息架构", "UI 设计", "交互动效", "响应式设计"],
+        desc: "为企业品牌设计数字官网与线上体验。",
+        challenge: "企业业务复杂，原官网信息层级混乱，用户难以快速理解服务价值，也缺少有效的咨询转化路径。",
+        solution: "我们重新规划了网站信息架构，以首页、解决方案、案例和联系转化为核心路径，并设计了统一的 UI 组件系统。",
+        result: "新版官网让品牌表达更清晰，业务介绍更容易理解，也为后续内容扩展和营销投放提供了基础。",
+        image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
+        cover: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80",
+        gallery: [
+          "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80"
+        ]
+      }
+    ];
+
+    const projectsGrid = document.getElementById("projectsGrid");
+
+    function renderProjects() {
+      projectsGrid.innerHTML = projects.map((project, index) => `
+        <button class="project-card" onclick="openCase('${project.id}')">
+          <div class="image-card project-image">
+            <img src="${project.image}" alt="${project.title}" />
+            <span class="image-label">${project.type}</span>
+          </div>
+
+          <div class="project-meta">
+            <div>
+              <h3>${project.title}</h3>
+              <p>${project.type} · ${project.year}</p>
+              <p class="project-desc">${project.desc}</p>
+            </div>
+            <span class="arrow">→</span>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function openCase(id) {
+      const project = projects.find(item => item.id === id);
+      if (!project) return;
+
+      document.getElementById("caseEyebrow").textContent = `Case Study / ${project.type}`;
+      document.getElementById("caseTitle").textContent = project.title;
+      document.getElementById("caseDesc").textContent = project.desc;
+      document.getElementById("caseClient").textContent = project.client;
+      document.getElementById("caseYear").textContent = project.year;
+      document.getElementById("caseType").textContent = project.type;
+      document.getElementById("caseScope").textContent = project.scope.slice(0, 3).join(" / ");
+      document.getElementById("caseCover").src = project.cover;
+      document.getElementById("caseChallenge").textContent = project.challenge;
+      document.getElementById("caseSolution").textContent = project.solution;
+      document.getElementById("caseResult").textContent = project.result;
+
+      document.getElementById("caseGallery").innerHTML = project.gallery.map((img, index) => `
+        <div class="image-card ${index === 0 ? "gallery-main" : "gallery-side"}">
+          <img src="${img}" alt="${project.title} gallery ${index + 1}" />
+          <span class="image-label">Visual ${index + 1}</span>
+        </div>
+      `).join("");
+
+      const caseDetail = document.getElementById("caseDetail");
+      caseDetail.classList.add("active");
+      setTimeout(() => {
+        caseDetail.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    function closeCase() {
+      const caseDetail = document.getElementById("caseDetail");
+      caseDetail.classList.remove("active");
+      setTimeout(() => {
+        document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    renderProjects();
+  </script>
+</body>
+</html>
